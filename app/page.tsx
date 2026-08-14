@@ -27,8 +27,25 @@ const gallery = [
   { src: "/brand/result-brunette.webp", alt: "Cabelo castanho iluminado visto por trás" },
 ] as const;
 
-function Arrow() {
-  return <span aria-hidden="true">↗</span>;
+function ArrowUpRight({ small = false }: { small?: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={`arrow-icon${small ? " arrow-icon-small" : ""}`}
+      fill="none"
+      focusable="false"
+      viewBox="0 0 18 18"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M5.25 12.75 12.75 5.25M7.25 5.25h5.5v5.5"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
 }
 
 export default function Home() {
@@ -62,7 +79,7 @@ export default function Home() {
           <a href="#resultados">Resultados</a>
         </nav>
         <a className="header-cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-          Agendar <Arrow />
+          Agendar <ArrowUpRight />
         </a>
       </header>
 
@@ -78,7 +95,7 @@ export default function Home() {
           </p>
           <div className="hero-actions">
             <a className="button button-dark" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-              Agendar horário <Arrow />
+              Agendar horário <ArrowUpRight />
             </a>
             <a className="text-link" href="#resultados">
               Ver resultados
@@ -148,7 +165,7 @@ export default function Home() {
                   <h3>{title}</h3>
                   <p>{description}</p>
                 </div>
-                <span aria-hidden="true">↗</span>
+                <ArrowUpRight small />
               </article>
             ))}
           </div>
@@ -163,7 +180,7 @@ export default function Home() {
             <em> falam por si.</em>
           </h2>
           <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-link">
-            Ver mais no Instagram <Arrow />
+            Ver mais no Instagram <ArrowUpRight small />
           </a>
         </div>
         <div className="editorial-grid">
@@ -204,7 +221,7 @@ export default function Home() {
           </h2>
           <p>Vamos conversar sobre o resultado que você deseja.</p>
           <a className="button button-light" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-            Agendar pelo WhatsApp <Arrow />
+            Agendar pelo WhatsApp <ArrowUpRight />
           </a>
         </div>
       </section>
@@ -216,14 +233,14 @@ export default function Home() {
         </a>
         <div>
           <p>Jacarezinho · PR</p>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram <Arrow /></a>
-          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp <Arrow /></a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram <ArrowUpRight small /></a>
+          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight small /></a>
         </div>
         <p className="footer-note">Atendimento personalizado para celebrar a sua beleza.</p>
       </footer>
 
       <a className="mobile-booking" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-        Agendar pelo WhatsApp <Arrow />
+        Agendar pelo WhatsApp <ArrowUpRight />
       </a>
     </main>
   );
